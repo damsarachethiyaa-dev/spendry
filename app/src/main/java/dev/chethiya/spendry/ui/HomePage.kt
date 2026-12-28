@@ -158,10 +158,10 @@ private fun Skyline(month: Month, today: LocalDate, picked: Int?, money: (Long) 
                 val day = i + 1
                 val height = if (amount == 0L) 3.dp.toPx() else (size.height * sqrt(amount.toFloat() / top) * grow.value).coerceAtLeast(5.dp.toPx())
                 val color = when {
-                    picked == day -> Color.White
-                    picked != null -> Color(0xFF4A4A4A)
-                    amount == 0L -> if (current != null && day > current) Color(0xFF242424) else Color(0xFF4A4A4A)
-                    else -> Color.White
+                    picked == day -> Sky
+                    picked != null -> Dim
+                    amount == 0L -> if (current != null && day > current) Edge else Dim
+                    else -> Sky
                 }
                 drawRoundRect(color, Offset(i * slot + (slot - width) / 2, size.height - height), Size(width, height), CornerRadius(minOf(width / 2, 3.dp.toPx(), height / 2)))
             }

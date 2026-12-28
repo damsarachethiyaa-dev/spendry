@@ -91,7 +91,7 @@ fun Glyph(@DrawableRes icon: Int, label: String?, size: Dp = 24.dp, tint: Color 
 
 @Composable
 fun GlyphButton(@DrawableRes icon: Int, label: String, enabled: Boolean = true, onClick: () -> Unit) =
-    IconButton(onClick, enabled = enabled) { Glyph(icon, label, tint = if (enabled) Color.White else Color(0xFF555555)) }
+    IconButton(onClick, enabled = enabled) { Glyph(icon, label, tint = if (enabled) Color.White else Dim) }
 
 @Composable
 fun CategoryDot(category: Category?, size: Dp = 42.dp) = Box(Modifier.size(size).clip(CircleShape).background(Color(category?.color ?: 0xFFB9B2A8.toInt())), Alignment.Center) {
@@ -156,7 +156,7 @@ fun Empty(title: String, text: String, modifier: Modifier = Modifier) = Column(m
 }
 
 @Composable
-fun fieldColors() = OutlinedTextFieldDefaults.colors(focusedBorderColor = Color.White, unfocusedBorderColor = Color(0xFF6A6A6A), focusedLabelColor = Color.White, unfocusedLabelColor = Quiet, cursorColor = Color.White)
+fun fieldColors() = OutlinedTextFieldDefaults.colors(focusedBorderColor = Sky, unfocusedBorderColor = Outline, focusedLabelColor = Sky, unfocusedLabelColor = Quiet, cursorColor = Sky)
 
 /** Asks for an amount, for budgets. Empty means none. */
 @Composable

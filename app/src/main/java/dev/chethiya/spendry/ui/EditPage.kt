@@ -104,18 +104,18 @@ fun EditPage(state: UiState, entry: Entry?, onBack: () -> Unit, onRemove: (Entry
         Row(Modifier.fillMaxWidth().padding(20.dp, if (writing) 2.dp else 12.dp), Arrangement.Center, Alignment.Bottom) {
             Text(state.currency, Modifier.padding(bottom = 9.dp, end = 10.dp), style = MaterialTheme.typography.titleMedium, color = Quiet)
             val shown = typed.shown()
-            Text(shown, Modifier.semantics { contentDescription = "Amount $shown ${state.currency}" }, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (shown.length > 9) 42.sp else 56.sp), color = if (typed.amount > 0) Color.White else Color(0xFF6A6A6A), maxLines = 1)
+            Text(shown, Modifier.semantics { contentDescription = "Amount $shown ${state.currency}" }, style = MaterialTheme.typography.displayLarge.copy(fontSize = if (shown.length > 9) 42.sp else 56.sp), color = if (typed.amount > 0) Color.White else Outline, maxLines = 1)
         }
         LazyVerticalGrid(GridCells.Adaptive(82.dp), Modifier.fillMaxWidth().weight(1f).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(choices, { it.id }) { one ->
                 val chosen = one.id == category
                 Column(
-                    Modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen) Color.White else Color.Black).clickable { category = one.id }.semantics(mergeDescendants = true) { selected = chosen; role = Role.RadioButton }.padding(4.dp, 10.dp, 4.dp, 8.dp).fillMaxWidth(),
+                    Modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen) Blue else Color.Black).clickable { category = one.id }.semantics(mergeDescendants = true) { selected = chosen; role = Role.RadioButton }.padding(4.dp, 10.dp, 4.dp, 8.dp).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     CategoryDot(one, 44.dp)
                     Spacer(Modifier.height(6.dp))
-                    Text(one.name, style = MaterialTheme.typography.labelMedium, color = if (chosen) Color.Black else Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(one.name, style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -124,7 +124,7 @@ fun EditPage(state: UiState, entry: Entry?, onBack: () -> Unit, onRemove: (Entry
             if (entry == null) RepeatPill(every) { every = it }
             Row(Modifier.weight(1f).heightIn(min = 46.dp).clip(CircleShape).background(Raised).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 BasicTextField(
-                    note, { note = it.take(200) }, Modifier.fillMaxWidth().semantics { contentDescription = "Note" }, singleLine = true, cursorBrush = SolidColor(Color.White), textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
+                    note, { note = it.take(200) }, Modifier.fillMaxWidth().semantics { contentDescription = "Note" }, singleLine = true, cursorBrush = SolidColor(Sky), textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), keyboardActions = KeyboardActions { focus.clearFocus() },
                     decorationBox = { inner -> Box { if (note.isEmpty()) Text("Note", color = Quiet); inner() } },
                 )
@@ -132,13 +132,13 @@ fun EditPage(state: UiState, entry: Entry?, onBack: () -> Unit, onRemove: (Entry
         }
         if (!writing) Pad(state.decimals > 0, onKey = { key -> text = (if (key == '.') typed.point() else typed.digit(key)).text }, onBack = { text = typed.back().text }, onClear = { text = "" })
         Box(
-            Modifier.fillMaxWidth().padding(16.dp, 8.dp, 16.dp, 12.dp).height(58.dp).clip(CircleShape).background(if (ready) Color.White else Raised)
+            Modifier.fillMaxWidth().padding(16.dp, 8.dp, 16.dp, 12.dp).height(58.dp).clip(CircleShape).background(if (ready) Blue else Raised)
                 .clickable(ready, role = Role.Button) {
                     onSave((entry ?: Entry(amount = 0, category = 0, date = date)).copy(amount = typed.amount, category = category!!, date = date, note = note.trim(), income = income), every)
                 },
             Alignment.Center,
         ) {
-            Text(if (typed.amount == 0L) "Type an amount" else if (!ready) "Choose a category" else if (entry == null) "Add" else "Save", style = MaterialTheme.typography.labelLarge, color = if (ready) Color.Black else Quiet)
+            Text(if (typed.amount == 0L) "Type an amount" else if (!ready) "Choose a category" else if (entry == null) "Add" else "Save", style = MaterialTheme.typography.labelLarge, color = if (ready) Color.White else Quiet)
         }
     }
     if (choosingDate) ChooseDate(date, { choosingDate = false }) { day = it.toEpochDay() }
@@ -146,13 +146,13 @@ fun EditPage(state: UiState, entry: Entry?, onBack: () -> Unit, onRemove: (Entry
 
 @Composable
 private fun Choice(name: String, chosen: Boolean, onClick: () -> Unit) = Text(
-    name, Modifier.clip(CircleShape).background(if (chosen) Color.White else Color.Black).clickable(onClick = onClick).semantics { selected = chosen; role = Role.Tab }.padding(18.dp, 10.dp),
-    style = MaterialTheme.typography.titleSmall, color = if (chosen) Color.Black else Quiet,
+    name, Modifier.clip(CircleShape).background(if (chosen) Blue else Color.Black).clickable(onClick = onClick).semantics { selected = chosen; role = Role.Tab }.padding(18.dp, 10.dp),
+    style = MaterialTheme.typography.titleSmall, color = if (chosen) Color.White else Quiet,
 )
 
 @Composable
 private fun Pill(icon: Int, text: String, onClick: () -> Unit) = Row(
-    Modifier.heightIn(min = 46.dp).clip(CircleShape).border(1.dp, Color(0xFF6A6A6A), CircleShape).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+    Modifier.heightIn(min = 46.dp).clip(CircleShape).border(1.dp, Outline, CircleShape).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
 ) {
     Glyph(icon, null, 18.dp)
     if (text.isNotEmpty()) Text(text, style = MaterialTheme.typography.titleSmall, maxLines = 1)

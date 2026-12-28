@@ -15,9 +15,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.chethiya.spendry.R
 
-val Quiet = Color(0xFF9E9E9E)
-val Raised = Color(0xFF1C1C1C)
-val Edge = Color(0xFF2E2E2E)
+val Quiet = Color(0xFF9BA3B8)
+val Raised = Color(0xFF161C2C)
+val Edge = Color(0xFF28314A)
+val Dim = Color(0xFF3A4668)
+val Outline = Color(0xFF5A668A)
+
+/** Behind white words: buttons and everything that is chosen. */
+val Blue = Color(0xFF3D63E8)
+/** For lines, bars and words on black, where the darker blue would be hard to see. */
+val Sky = Color(0xFF7F9BFF)
 val Over = Color(0xFFFF6B5E)
 val Good = Color(0xFF8ED16F)
 
@@ -46,10 +53,10 @@ private val Type = Typography(
 @Composable
 fun SpendryTheme(content: @Composable () -> Unit) = MaterialTheme(
     colorScheme = darkColorScheme(
-        primary = Color.White, onPrimary = Color.Black, secondary = Color.White, onSecondary = Color.Black, background = Color.Black, onBackground = Color.White,
+        primary = Sky, onPrimary = Color(0xFF0B1230), secondary = Color.White, onSecondary = Color.Black, background = Color.Black, onBackground = Color.White,
         surface = Color.Black, onSurface = Color.White, surfaceVariant = Raised, onSurfaceVariant = Quiet, surfaceContainerHigh = Raised, surfaceContainerHighest = Raised, surfaceContainer = Raised,
-        secondaryContainer = Color.White, onSecondaryContainer = Color.Black, primaryContainer = Color.White, onPrimaryContainer = Color.Black,
-        inverseSurface = Color.White, inverseOnSurface = Color.Black, inversePrimary = Color.Black, outline = Edge, outlineVariant = Edge, error = Over, surfaceTint = Color.Black,
+        secondaryContainer = Blue, onSecondaryContainer = Color.White, primaryContainer = Blue, onPrimaryContainer = Color.White,
+        inverseSurface = Color.White, inverseOnSurface = Color.Black, inversePrimary = Color(0xFF2443AC), outline = Edge, outlineVariant = Edge, error = Over, surfaceTint = Color.Black,
     ),
     typography = Type,
 ) { CompositionLocalProvider(LocalTextStyle provides Type.bodyLarge, LocalContentColor provides Color.White, content = content) }

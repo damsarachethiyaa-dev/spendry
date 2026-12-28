@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -64,6 +65,10 @@ fun SpendryApp(model: Model) {
     val snacks = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     LaunchedEffect(model) { model.messages.collect { snacks.showSnackbar(it) } }
+    // Leaving a page closes the keyboard at once. Only the search page opens with it.
+    val keyboard = LocalSoftwareKeyboardController.current
+    val top = model.screens.lastOrNull()
+    LaunchedEffect(top, model.screens.size) { if (top != Screen.Search) keyboard?.hide() }
     BackHandler(model.screens.isNotEmpty()) { model.back() }
     BackHandler(model.screens.isEmpty() && tab != 0) { tab = 0 }
 
@@ -94,8 +99,8 @@ fun SpendryApp(model: Model) {
                                 else -> BudgetsPage(state, model)
                             }
                             if (tab == 0) Box(
-                                Modifier.align(Alignment.BottomEnd).padding(20.dp).size(68.dp).clip(CircleShape).background(Color.White).clickable(role = Role.Button) { model.open(Screen.Edit(null)) }, Alignment.Center,
-                            ) { Glyph(R.drawable.ic_ui_plus, "Add entry", 30.dp, Color.Black) }
+                                Modifier.align(Alignment.BottomEnd).padding(20.dp).size(68.dp).clip(CircleShape).background(Blue).clickable(role = Role.Button) { model.open(Screen.Edit(null)) }, Alignment.Center,
+                            ) { Glyph(R.drawable.ic_ui_plus, "Add entry", 30.dp) }
                         }
                         Tabs(tab) { tab = it }
                     }
@@ -114,7 +119,7 @@ fun SpendryApp(model: Model) {
 @Composable
 private fun Tabs(tab: Int, onTab: (Int) -> Unit) = Row(Modifier.fillMaxWidth().padding(12.dp, 6.dp), Arrangement.SpaceEvenly) {
     listOf(R.drawable.ic_ui_month to "Month", R.drawable.ic_ui_insights to "Insights", R.drawable.ic_ui_budget to "Budgets").forEachIndexed { i, (icon, name) ->
-        val color = if (i == tab) Color.White else Quiet
+        val color = if (i == tab) Sky else Quiet
         Column(
             Modifier.weight(1f).clip(CircleShape).clickable { onTab(i) }.semantics(mergeDescendants = true) { selected = i == tab; role = Role.Tab }.padding(vertical = 7.dp), Arrangement.spacedBy(3.dp), Alignment.CenterHorizontally,
         ) {

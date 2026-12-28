@@ -97,7 +97,7 @@ private fun Trend(state: UiState, model: Model) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(Modifier.height(130.dp).fillMaxWidth().padding(horizontal = 6.dp), Alignment.BottomCenter) {
-                    Box(Modifier.fillMaxWidth().height((130f * one.spent / top).coerceAtLeast(3f).dp).clip(RoundedCornerShape(6.dp)).background(if (here) Color.White else Color(0xFF4A4A4A)))
+                    Box(Modifier.fillMaxWidth().height((130f * one.spent / top).coerceAtLeast(3f).dp).clip(RoundedCornerShape(6.dp)).background(if (here) Sky else Dim))
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(one.month.format(DateTimeFormatter.ofPattern("MMM")), style = MaterialTheme.typography.labelMedium, color = if (here) Color.White else Quiet)

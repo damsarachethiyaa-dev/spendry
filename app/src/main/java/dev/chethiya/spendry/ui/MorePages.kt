@@ -142,7 +142,7 @@ fun CategoriesPage(state: UiState, model: Model) = Page("Categories", model::bac
             item("title$income") { SectionTitle(if (income) "Income" else "Expenses") }
             items(state.categories.filter { it.income == income && !it.hidden }, { it.id }) { one -> Line(one.name, front = { CategoryDot(one) }, onClick = { model.open(Screen.EditCategory(one, income)) }) }
             item("add$income") {
-                Line(if (income) "Add income category" else "Add expense category", front = { Box(Modifier.size(42.dp).border(1.dp, Color(0xFF6A6A6A), CircleShape), Alignment.Center) { Glyph(R.drawable.ic_ui_plus, null, 20.dp) } }, onClick = { model.open(Screen.EditCategory(null, income)) })
+                Line(if (income) "Add income category" else "Add expense category", front = { Box(Modifier.size(42.dp).border(1.dp, Outline, CircleShape), Alignment.Center) { Glyph(R.drawable.ic_ui_plus, null, 20.dp) } }, onClick = { model.open(Screen.EditCategory(null, income)) })
             }
         }
     }
@@ -173,14 +173,14 @@ fun EditCategoryPage(state: UiState, screen: Screen.EditCategory, model: Model) 
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for ((key, drawing) in ICONS) Box(Modifier.size(50.dp).clip(CircleShape).background(if (key == icon) Color.White else Raised).clickable { icon = key }.semantics { contentDescription = key; selected = key == icon; role = Role.RadioButton }, Alignment.Center) { Glyph(drawing, null, tint = if (key == icon) Color.Black else Color.White) }
+                for ((key, drawing) in ICONS) Box(Modifier.size(50.dp).clip(CircleShape).background(if (key == icon) Blue else Raised).clickable { icon = key }.semantics { contentDescription = key; selected = key == icon; role = Role.RadioButton }, Alignment.Center) { Glyph(drawing, null, tint = Color.White) }
             }
             Box(
-                Modifier.fillMaxWidth().height(58.dp).clip(CircleShape).background(if (ready) Color.White else Raised).clickable(ready, role = Role.Button) {
+                Modifier.fillMaxWidth().height(58.dp).clip(CircleShape).background(if (ready) Blue else Raised).clickable(ready, role = Role.Button) {
                     model.save((old ?: Category(name = "", icon = "", color = 0, income = screen.income)).copy(name = clean, icon = icon, color = color))
                     model.back()
                 }, Alignment.Center,
-            ) { Text("Save category", style = MaterialTheme.typography.labelLarge, color = if (ready) Color.Black else Quiet) }
+            ) { Text("Save category", style = MaterialTheme.typography.labelLarge, color = if (ready) Color.White else Quiet) }
             if (old != null) TextButton({ if (sure) { model.remove(old); model.back() } else sure = true }, Modifier.fillMaxWidth()) { Text(if (sure) "Remove. Old entries keep it." else "Remove category", color = Over) }
         }
     }

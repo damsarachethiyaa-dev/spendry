@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -91,6 +92,8 @@ class ScreensTest {
         waitFor("LKR\u00A01,250.50")
         text("Rice and dal").performClick()
         waitFor("Save")
+        // The number pad is there again, because the keyboard from the note has closed by itself.
+        rule.waitUntil(3000) { rule.onAllNodesWithContentDescription("Delete digit").fetchSemanticsNodes().isNotEmpty() }
         button("Delete digit").performClick(); button("Delete digit").performClick()
         text("Save").performClick()
         waitFor("LKR\u00A01,250")

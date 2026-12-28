@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Spendry</string>
     <string name="add_expense">Add expense</string>
+    <color name="blue">#2F54D1</color>
     <style name="Spendry" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:colorBackground">@android:color/black</item>

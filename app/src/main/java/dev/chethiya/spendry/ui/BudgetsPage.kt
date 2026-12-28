@@ -45,7 +45,7 @@ fun BudgetsPage(state: UiState, model: Model) {
                     val left = Left.of(budget, state.month, state.today)
                     Text(if (left.amount >= 0) "${state.money(left.amount)} left" else "${state.money(-left.amount)} over", style = MaterialTheme.typography.headlineLarge, color = if (left.amount >= 0) Color.White else Over)
                     Spacer(Modifier.height(14.dp))
-                    Meter(left.share, Color.White, height = 12.dp)
+                    Meter(left.share, Sky, height = 12.dp)
                     Spacer(Modifier.height(8.dp))
                     Text("${state.money(state.month.spent)} of ${state.money(budget)}", color = Quiet)
                 }
@@ -63,7 +63,7 @@ fun BudgetsPage(state: UiState, model: Model) {
             }
         }
         if (without.isNotEmpty()) item { SectionTitle(if (with.isEmpty()) "Or a budget for one category" else "Without a budget") }
-        items(without, { it.id }) { one -> Line(one.name, front = { CategoryDot(one) }, onClick = { single = one }) { Text("Set", style = MaterialTheme.typography.titleSmall, color = Quiet) } }
+        items(without, { it.id }) { one -> Line(one.name, front = { CategoryDot(one) }, onClick = { single = one }) { Text("Set", style = MaterialTheme.typography.titleSmall, color = Sky) } }
     }
     if (whole) AmountDialog("Budget for everything", state.budget, state, { whole = false }) { model.setBudget(it) }
     single?.let { one -> AmountDialog("Budget for ${one.name}", one.budget, state, { single = null }) { model.setBudget(one, it) } }
