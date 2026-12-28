@@ -161,12 +161,15 @@ class ScreensTest {
         start()
         shot("home")
         readable("March")
-        rule.onNodeWithContentDescription("Spending by day", substring = true).performTouchInput {
-            down(androidx.compose.ui.geometry.Offset(width * 0.05f, height / 2f))
-            for (i in 1..9) moveTo(androidx.compose.ui.geometry.Offset(width * (0.05f + 0.05f * i), height / 2f), 20)
-            up()
-        }
-        rule.waitUntil(3000) { rule.onAllNodesWithText("spent on", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        // Like a real finger: the screen has time to answer between two moves.
+        val bars = rule.onNodeWithContentDescription("Spending by day", substring = true)
+        fun day(day: Int) = bars.fetchSemanticsNode().size.let { androidx.compose.ui.geometry.Offset(it.width * (day - 0.5f) / 31, it.height / 2f) }
+        bars.performTouchInput { down(day(1)) }
+        for (n in 2..16) { bars.performTouchInput { moveTo(day(n), 30) }; rule.waitForIdle() }
+        waitFor("spent on Tuesday 16 March")
+        bars.performTouchInput { moveTo(day(12), 30) }; waitFor("spent on Friday 12 March")
+        bars.performTouchInput { moveTo(day(16), 30) }; bars.performTouchInput { up() }
+        waitFor("spent on Tuesday 16 March")
         shot("home-day")
         text("Insights").performClick(); waitFor("Where it went"); shot("insights")
         find("Left over"); rule.onAllNodesWithText("Left over").assertCountEquals(1)

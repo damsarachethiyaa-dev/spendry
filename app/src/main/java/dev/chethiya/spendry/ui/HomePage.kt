@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,6 +125,9 @@ private fun Sum(state: UiState, picked: Int?) {
 @Composable
 private fun Skyline(month: Month, today: LocalDate, picked: Int?, money: (Long) -> String, onPick: (Int?) -> Unit) {
     val touch = LocalHapticFeedback.current
+    // The finger stays down while the picked day changes. If the day were a key of the touch handling, each new day would end the slide.
+    val now by rememberUpdatedState(picked)
+    val pick by rememberUpdatedState(onPick)
     val grow = remember(month.month) { Animatable(0f) }
     LaunchedEffect(month.month) { grow.animateTo(1f, tween(500, easing = Smooth)) }
     val count = month.days.size
@@ -130,24 +135,26 @@ private fun Skyline(month: Month, today: LocalDate, picked: Int?, money: (Long) 
     val current = if (month.month == YearMonth.from(today)) today.dayOfMonth else null
     val words = "Spending by day. " + (month.days.withIndex().maxByOrNull { it.value }?.takeIf { it.value > 0 }?.let { "Most on day ${it.index + 1}: ${money(it.value)}" } ?: "Nothing spent")
 
-    Column(Modifier.fillMaxWidth().padding(20.dp, 22.dp, 20.dp, 4.dp)) {
+    // A slide that starts within 30 dp of the edge means "back" to Android, so the bars keep a little away from it.
+    Column(Modifier.fillMaxWidth().padding(32.dp, 22.dp, 32.dp, 4.dp)) {
         Canvas(
-            Modifier.fillMaxWidth().height(116.dp).semantics { contentDescription = words }.pointerInput(count, picked) {
+            // Phones can be set to a wider edge than that. This asks Android to leave the bars to the app there too.
+            Modifier.fillMaxWidth().height(116.dp).systemGestureExclusion().semantics { contentDescription = words }.pointerInput(count) {
                 fun day(x: Float) = (x / size.width * count).toInt().coerceIn(0, count - 1) + 1
                 awaitEachGesture {
                     val down = awaitFirstDown()
-                    var last = picked
+                    var last = now
                     fun choose(x: Float) {
                         val day = day(x)
                         if (day != last) {
                             last = day
                             touch.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onPick(day)
+                            pick(day)
                         }
                     }
                     val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume(); choose(change.position.x) }
                     if (drag != null) horizontalDrag(drag.id) { it.consume(); choose(it.position.x) }
-                    else if (!currentEvent.changes.any { it.pressed || it.isConsumed }) day(down.position.x).let { onPick(if (it == picked) null else it) }
+                    else if (!currentEvent.changes.any { it.pressed || it.isConsumed }) day(down.position.x).let { pick(if (it == now) null else it) }
                 }
             },
         ) {
