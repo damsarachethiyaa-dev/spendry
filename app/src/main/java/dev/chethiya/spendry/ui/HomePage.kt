@@ -94,8 +94,9 @@ fun HomePage(state: UiState, model: Model) {
 fun MonthTop(state: UiState, model: Model, actions: @Composable () -> Unit = {}) = Row(Modifier.fillMaxWidth().padding(6.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
     val month = state.month.month
     GlyphButton(R.drawable.ic_ui_left, "Month before") { model.show(month.minusMonths(1)) }
-    Text(monthName(month, state.today), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+    // Both arrows stand before the name. After it, a longer name would push the arrow away from under the finger.
     GlyphButton(R.drawable.ic_ui_right, "Next month", month < YearMonth.from(state.today).plusMonths(12)) { model.show(month.plusMonths(1)) }
+    Text(monthName(month, state.today), Modifier.padding(start = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
     Row(Modifier.weight(1f), Arrangement.End) { actions() }
 }
 
