@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/add_expense">
+        <intent android:action="dev.chethiya.spendry.ADD" android:targetClass="dev.chethiya.spendry.MainActivity" android:targetPackage="dev.chethiya.spendry" />
+    </shortcut>
+</shortcuts>
